@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Project Five — Portfolio</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+                   "Noto Sans TC", sans-serif;
+      background: #f5f5f0;
+      color: #171717;
+      line-height: 1.6;
+    }
+
+
+    /* ===== Navbar ===== */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 20px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      background: rgba(245, 245, 240, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    nav a {
+      color: #171717;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: opacity 0.2s;
+    }
+
+    nav a:hover {
+      opacity: 0.5;
+    }
+
+
+    /* ===== Project Header ===== */
+
+    .project-header {
+      max-width: 1300px;
+      margin: auto;
+      padding: 170px 7% 90px;
+    }
+
+    .back {
+      display: inline-block;
+      margin-bottom: 50px;
+      color: #777;
+      text-decoration: none;
+      font-size: 13px;
+      transition: opacity 0.2s;
+    }
+
+    .back:hover {
+      opacity: 0.5;
+    }
+
+    .project-number {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.5;
+      margin-bottom: 20px;
+    }
+
+    .project-header h1 {
+      font-size: clamp(55px, 9vw, 130px);
+      line-height: 0.9;
+      letter-spacing: -6px;
+    }
+
+    .project-description {
+      max-width: 650px;
+      margin-top: 45px;
+      font-size: 18px;
+      color: #666;
+    }
+
+    .project-meta {
+      margin-top: 50px;
+      display: flex;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 11px;
+      color: #999;
+      margin-bottom: 5px;
+      letter-spacing: 1px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+
+    /* ===== Gallery ===== */
+
+    .project-gallery {
+      max-width: 1500px;
+      margin: auto;
+      padding: 20px 6% 150px;
+
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px;
+    }
+
+    .gallery-item {
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .gallery-item video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 4 / 3;
+      object-fit: contain;
+      background: #171717;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover video {
+      transform: scale(0.97);
+    }
+
+
+    /* ===== Wide Image ===== */
+
+    h.gallery-item.wide {
+      grid-column: span 2;
+    }
+
+    .gallery-item.wide video {
+      aspect-ratio: 16 / 8;
+    }
+
+
+    /* ===== Project Footer ===== */
+
+    .project-footer {
+      max-width: 1300px;
+      margin: auto;
+      padding: 80px 7% 120px;
+      border-top: 1px solid #ddd;
+
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .next-project {
+      text-align: right;
+    }
+
+    .next-project span {
+      display: block;
+      color: #999;
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+
+    .next-project a {
+      color: #171717;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+
+    /* ===== Footer ===== */
+
+    footer {
+      padding: 30px 6%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: #888;
+      border-top: 1px solid #ddd;
+    }
+
+
+    /* ===== Mobile ===== */
+
+    @media (max-width: 700px) {
+
+      nav {
+        padding: 18px 5%;
+      }
+
+      .project-header {
+        padding: 130px 7% 70px;
+      }
+
+      .project-header h1 {
+        letter-spacing: -3px;
+      }
+
+      .project-description {
+        font-size: 16px;
+      }
+
+      .project-meta {
+        gap: 30px;
+      }
+
+      .project-gallery {
+        padding: 10px 6% 90px;
+
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+
+      .gallery-item.wide {
+        grid-column: span 1;
+      }
+
+      .gallery-item.wide video {
+        aspect-ratio: 4 / 3;
+      }
+
+      .project-footer {
+        padding: 60px 7% 90px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 50px;
+      }
+
+      .next-project {
+        text-align: left;
+      }
+
+      footer {
+        padding: 25px 6%;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- ===== Navbar ===== -->
+
+  <nav>
+
+    <div class="logo">
+      yoroshikushizou
+    </div>
+
+    <a href="index.html">
+      BACK TO WORK
+    </a>
+
+  </nav>
+
+
+  <!-- ===== Project Header ===== -->
+
+  <header class="project-header">
+
+    <a
+      href="index.html"
+      class="back"
+    >
+      ← BACK TO PROJECTS
+    </a>
+
+    <div class="project-number">
+      PROJECT 05
+    </div>
+
+    <h1>
+      Project Five
+    </h1>
+
+    <p class="project-description">
+      這裡可以放 Project Five 的影片作品介紹。
+      你可以介紹影片的創作概念、拍攝或製作過程，
+      以及作品想傳達的內容。
+    </p>
+
+
+    <div class="project-meta">
+
+      <div class="meta-item">
+
+        <span class="meta-label">
+          CATEGORY
+        </span>
+
+        <span class="meta-value">
+          Video
+        </span>
+
+      </div>
+
+
+      <div class="meta-item">
+
+        <span class="meta-label">
+          YEAR
+        </span>
+
+        <span class="meta-value">
+          2026
+        </span>
+
+      </div>
+
+
+      <div class="meta-item">
+
+        <span class="meta-label">
+          MEDIUM
+        </span>
+
+        <span class="meta-value">
+          Digital Video
+        </span>
+
+      </div>
+
+    </div>
+
+  </header>
+
+
+  <!-- ===== Project Gallery ===== -->
+
+  <main class="project-gallery">
+
+    <!-- Video 01 -->
+    <div class="gallery-item"> 
+      <video controls playsinline preload="metadata"
+      poster="images/project-05-01-thumbnail.jpg"
+      >
+        <source src="videos/project-05-01.mp4" type="video/mp4">
+        您的瀏覽器不支援 HTML5 影片播放。
+      </video>
+    </div>
+
+    <!-- Video 02 -->
+    <div class="gallery-item">
+      <video controls playsinline preload="metadata">
+        <source src="videos/project-05-02.mp4" type="video/mp4">
+        您的瀏覽器不支援 HTML5 影片播放。
+      </video>
+    </div>
+
+    <!-- Video 03：橫跨兩欄，可依需要保留或刪除 wide -->
+    <div class="gallery-item wide">
+      <video controls playsinline preload="metadata">
+        <source src="videos/project-05-03.mp4" type="video/mp4">
+        您的瀏覽器不支援 HTML5 影片播放。
+      </video>
+    </div>
+
+  </main>
+
+
+  <!-- ===== Project Footer ===== -->
+
+  <section class="project-footer">
+
+    <a
+      href="index.html"
+      class="back"
+    >
+      ← BACK TO ALL PROJECTS
+    </a>
+
+
+    <div class="next-project">
+
+      <span>
+        BACK TO PORTFOLIO
+      </span>
+
+      <a href="index.html">
+        All Projects →
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- ===== Footer ===== -->
+
+  <footer>
+
+    <span>
+      © 2026 yoroshikushizou
+    </span>
+
+    <span>
+      PORTFOLIO
+    </span>
+
+  </footer>
+
+
+  <!-- 影片使用瀏覽器原生 controls，不需要額外 JavaScript。 -->
+
+</body>
+</html>
